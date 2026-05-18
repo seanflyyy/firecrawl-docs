@@ -198,3 +198,70 @@ Scrape a page, then keep working with it — click buttons, fill forms, extract 
     LangChain, LlamaIndex, OpenAI, and more
   </Card>
 </CardGroup>
+
+---
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="How do I get an API key?">
+    Sign up at [firecrawl.dev/app/api-keys](https://www.firecrawl.dev/app/api-keys). Free-tier keys work immediately — no credit card required. Your key goes in the `Authorization: Bearer <key>` header or as the first argument to any SDK client.
+  </Accordion>
+
+  <Accordion title="What output formats does Firecrawl return?">
+    The `/scrape` endpoint returns **markdown** by default. You can also request `html`, `rawHtml`, `links`, `screenshot`, and structured `json` (via an LLM-powered `extract` schema). See [Scrape options](/features/scrape) for the full list of `formats` values.
+  </Accordion>
+
+  <Accordion title="How does Firecrawl handle JavaScript-rendered pages?">
+    Every request runs in a managed headless browser, so JavaScript, lazy-loaded images, and infinite-scroll content are all captured automatically. You do not need to configure anything extra — Firecrawl handles proxies, anti-bot measures, and dynamic rendering for you.
+  </Accordion>
+
+  <Accordion title="What is the difference between Scrape, Crawl, and Search?">
+    - **Scrape** — fetches a single URL and returns its content.
+    - **Crawl** — recursively follows links from a start URL and returns content for every page it visits (up to your configured depth/limit).
+    - **Search** — runs a web search query and returns scraped content from the top results in one call.
+
+    Use Scrape for a known URL, Crawl to ingest an entire site, and Search when you don't have a URL yet.
+  </Accordion>
+
+  <Accordion title="How do I extract structured data (JSON) from a page?">
+    Pass an `extract` object with a `schema` (JSON Schema) or a `prompt` to the `/scrape` endpoint. Firecrawl uses an LLM to populate the schema from the page content. See the [Scrape feature docs](/features/scrape) for examples.
+  </Accordion>
+
+  <Accordion title="Does Firecrawl work with AI agents and LLM frameworks?">
+    Yes. Install the Firecrawl skills with one command and they are immediately available to Claude Code, Cursor, Windsurf, and other agent IDEs:
+
+    ```bash
+    npx -y firecrawl-cli@latest init --all --browser
+    ```
+
+    For framework integrations (LangChain, LlamaIndex, OpenAI, CrewAI, etc.) see [LLM SDKs & Frameworks](/developer-guides/llm-sdks-and-frameworks/openai). For MCP-compatible tools see [MCP Server](/mcp-server).
+  </Accordion>
+
+  <Accordion title="What are the rate limits and plans?">
+    Rate limits vary by plan (Free → Scale). The Free tier allows 10 scrape requests/min; paid tiers go up to 7,500/min. Concurrent browser sessions scale from 2 (Free) to 150+ (Scale/Enterprise). See [Rate Limits](/rate-limits) for the full table.
+  </Accordion>
+
+  <Accordion title="How do I handle errors and retries?">
+    Firecrawl uses standard HTTP status codes. `429` means you have hit a rate or concurrency limit — retry with exponential backoff. See [Errors](/api-reference/errors) for the complete error catalog and a ready-to-use retry snippet.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## What to do next
+
+<CardGroup cols={2}>
+  <Card title="Quickstarts" icon="rocket" href="/quickstarts/node">
+    Framework-specific guides for Node.js, Python, Go, Ruby, and more
+  </Card>
+  <Card title="Advanced Scraping" icon="sliders" href="/advanced-scraping-guide">
+    Caching, timeouts, mobile emulation, and other power-user options
+  </Card>
+  <Card title="AI Agent Setup" icon="robot" href="/ai-onboarding">
+    Install Firecrawl skills and connect to your agent IDE in minutes
+  </Card>
+  <Card title="MCP Server" icon="plug" href="/mcp-server">
+    Use Firecrawl with Claude, Cursor, Windsurf, and VS Code via MCP
+  </Card>
+</CardGroup>
