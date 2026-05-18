@@ -4644,6 +4644,10 @@
     {
       "source": "/webhooks",
       "destination": "/webhooks/overview"
+    },
+    {
+      "source": "/api-reference/endpoint/self-service-profiles-sso-ticket",
+      "destination": "/api-reference/introduction"
     }
   ]
 }
