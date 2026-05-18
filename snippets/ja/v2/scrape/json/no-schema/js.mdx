@@ -1,0 +1,16 @@
+```js Node
+import Firecrawl from "@mendable/firecrawl-js";
+
+const app = new Firecrawl({
+  apiKey: "fc-YOUR_API_KEY"
+});
+
+const result = await app.scrape("https://firecrawl.dev", {
+  formats: [{
+    type: "json",
+    prompt: "ページから会社のミッションを抽出してください。"
+  }]
+});
+
+console.log(result);
+```

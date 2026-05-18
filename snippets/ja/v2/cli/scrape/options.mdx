@@ -1,0 +1,35 @@
+```bash CLI
+# メインコンテンツのみを抽出(ナビゲーションとフッターを削除)
+firecrawl https://example.com --only-main-content
+
+# Wait for JavaScript rendering
+firecrawl https://example.com --wait-for 3000
+
+# Take a screenshot
+firecrawl https://example.com --screenshot
+
+# スキーマを使って構造化JSONを抽出
+firecrawl https://example.com --format json --schema '{"type":"object","properties":{"title":{"type":"string"}}}'
+
+# 抽出前に軽量なスクレイピングアクションを実行
+firecrawl https://example.com --actions '[{"type":"wait","milliseconds":1000}]'
+
+# プロキシモードを選択
+firecrawl https://example.com --proxy basic
+
+# Include/exclude specific HTML tags
+firecrawl https://example.com --include-tags article,main
+firecrawl https://example.com --exclude-tags nav,footer
+
+# Save output to file
+firecrawl https://example.com -o output.md
+
+# Pretty print JSON output
+firecrawl https://example.com --format markdown,links --pretty
+
+# Force JSON output even with single format
+firecrawl https://example.com --json
+
+# Show request timing information
+firecrawl https://example.com --timing
+```

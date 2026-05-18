@@ -1,0 +1,16 @@
+```js Node
+import Firecrawl from "@mendable/firecrawl-js";
+
+const app = new Firecrawl({
+  apiKey: "fc-SUA_CHAVE_DE_API"
+});
+
+const result = await app.scrape("https://firecrawl.dev", {
+  formats: [{
+    type: "json",
+    prompt: "Extraia a missão da empresa desta página."
+  }]
+});
+
+console.log(result);
+```
