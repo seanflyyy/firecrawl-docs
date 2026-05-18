@@ -4358,6 +4358,10 @@
       "destination": "/api-reference/endpoint/agent-delete"
     },
     {
+      "source": "/api-reference/delete-agent-job",
+      "destination": "/api-reference/endpoint/agent-delete"
+    },
+    {
       "source": "/api-reference/endpoint/extract-post",
       "destination": "/api-reference/endpoint/extract"
     },
