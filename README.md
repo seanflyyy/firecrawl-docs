@@ -55,4 +55,10 @@ When contributing, please follow these guidelines:
 If you have any questions or need further assistance, please reach out to us at [help@firecrawl.dev](mailto:help@firecrawl.dev).
 
 Happy building with Firecrawl! 🔥
+
+## Sapient Agent PR Verification
+
+> **Note:** This section was added by the Sapient automated coding agent to verify the end-to-end PR flow (file edit → review → merge). It contains no product changes and is safe to remove after the verification PR is merged.
+
+<!-- sapient-agent-verification: 2026-05-18 -->
 # firecrawl-docs
