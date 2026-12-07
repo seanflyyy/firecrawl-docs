@@ -1,0 +1,14 @@
+---
+title: 'Crawl limits'
+description: 'Control how far and how wide a crawl goes'
+---
+
+Use `limit` to cap the number of pages a crawl visits, and `maxDiscoveryDepth` to cap how many links deep it follows from the start URL.
+
+```python
+from firecrawl import Firecrawl
+
+firecrawl = Firecrawl(api_key="fc-YOUR-API-KEY")
+docs = firecrawl.crawl("https://docs.firecrawl.dev", limit=25, max_discovery_depth=2)
+print(len(docs.data))
+```
