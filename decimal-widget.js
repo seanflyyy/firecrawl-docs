@@ -7,3 +7,4 @@
   s.async = true;
   document.head.appendChild(s);
 })();
+// Lightsage test: code-only change
